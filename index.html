@@ -3,89 +3,556 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FD CARTALLA SERVICES LLC</title>
+    <title>DAVID C. GOLDER, FA, LLC | Legal Services & Professional Advocacy</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
     <style>
-        body {
+        /* Modern Legal Practice Design System */
+        :root {
+            --bg-base: #0a0e17;
+            --bg-surface: #131b2e;
+            --accent-gold: #c5a059;
+            --accent-glow: rgba(197, 160, 89, 0.25);
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --border-line: rgba(197, 160, 89, 0.2);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Arial', sans-serif;
-            background: #f5f5f5;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            scroll-behavior: smooth;
         }
-        .hero {
-            background: linear-gradient(135deg, #004d7a, #008793, #00bf72);
-            color: #fff;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 2.8em;
-            margin-bottom: 10px;
-        }
-        .hero p {
-            font-size: 1.2em;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .content {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #006064;
-            margin-top: 30px;
-        }
-        p, li {
-            font-size: 1.1em;
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-light);
+            font-family: var(--font-main);
+            overflow-x: hidden;
             line-height: 1.6;
         }
-        ul {
-            padding-left: 20px;
-            list-style-type: disc;
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #004d7a;
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-surface);
+            border-radius: 4px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        /* Fixed Navigation Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 14, 23, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-line);
+            padding: 1.4rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-block {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
             color: #fff;
-            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-block span {
+            color: var(--accent-gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Structural Page Sections */
+        section {
+            min-height: 100vh;
+            padding: 12rem 6% 6rem 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.05);
+        }
+
+        /* Hero Layout */
+        #overview {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+            background: radial-gradient(circle at 10% 20%, rgba(197, 160, 89, 0.08), transparent 50%);
+        }
+
+        .hero-details h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-details h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero-details p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            max-width: 580px;
+        }
+
+        .action-link {
+            background: var(--accent-gold);
+            color: #0a0e17;
+            padding: 1.2rem 2.6rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .action-link:hover {
+            transform: translateY(-2px);
+            background: #fff;
+            color: #000;
+            box-shadow: 0 6px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-showcase {
+            height: 520px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-line);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .hero-showcase img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Category System Tags */
+        .badge-tag {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .main-headline {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4rem;
+        }
+
+        /* Services Cards Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 6px;
+            padding: 3rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .card-icon {
+            color: var(--accent-gold);
+            background: rgba(197, 160, 89, 0.08);
+            padding: 1.1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Visual Media Showcase */
+        .media-row {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            align-items: center;
+            margin-bottom: 8rem;
+        }
+
+        .media-row.invert {
+            grid-template-columns: 1.2fr 1fr;
+        }
+
+        .media-box {
+            height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-text h4 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* Registry Node Dashboard */
+        .metrics-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            background: linear-gradient(180deg, var(--bg-surface), transparent);
+            padding: 4rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-line);
+        }
+
+        .metric-node h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-node h2 span {
+            color: var(--accent-gold);
+        }
+
+        .metric-node p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* Contact Layout */
+        .intake-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 6rem;
+        }
+
+        .details-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .node-block {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: var(--bg-surface);
+            padding: 1.75rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .node-block i {
+            color: var(--accent-gold);
+        }
+
+        .node-block strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 0.25rem;
+            color: #fff;
+        }
+
+        .form-block {
+            background: var(--bg-surface);
+            padding: 4rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-line);
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .field-wrap input, .field-wrap textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--bg-base);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 4px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .field-wrap input:focus, .field-wrap textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        footer {
+            background: #06090f;
+            padding: 3.5rem 6%;
+            border-top: 1px solid var(--border-line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 1024px) {
+            #overview, .media-row, .media-row.invert, .intake-layout {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .hero-details h1 {
+                font-size: 3rem;
+            }
+            .metrics-board {
+                grid-template-columns: 1fr 1fr;
+                padding: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="hero">
-        <h1>FD CARTALLA SERVICES LLC</h1>
-        <p>Powering your spaces with excellence—expert electrical services for residential, commercial, and industrial needs across Miami and beyond.</p>
-    </div>
 
-    <div class="content">
-        <h2>About Us</h2>
-        <p>FD CARTALLA SERVICES LLC is a trusted electrical service provider based in Miami, Florida. We specialize in a wide range of electrical solutions, offering high-quality installation, maintenance, and repair services for both residential and commercial properties. Our team of certified electricians ensures safety, efficiency, and compliance with all local regulations, delivering reliable results every time.</p>
+    <header>
+        <div class="logo-block">
+            <i data-lucide="scale"></i> DAVID C. GOLDER, <span>FA, LLC</span>
+        </div>
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#practice">Practice Areas</a>
+            <a href="#advocacy">Advocacy</a>
+            <a href="#registry">Registry</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-        <h2>Our Services</h2>
-        <ul>
-            <li>Residential & Commercial Electrical Installations</li>
-            <li>Lighting Design & Installation</li>
-            <li>Electrical Panel Upgrades & Repairs</li>
-            <li>Energy Efficiency Solutions</li>
-            <li>Emergency Electrical Services</li>
-        </ul>
+    <!-- Section 1: Overview -->
+    <section id="overview">
+        <div class="hero-details">
+            <span class="badge-tag">Legal Services & Professional Consultation</span>
+            <h1>Dedicated Legal <span>Advocacy</span> & Technical Advisory</h1>
+            <p>Delivering comprehensive legal representation, technical legal consulting, and strategic counsel tailored to complex regulatory and corporate environments.</p>
+            <a href="#contact" class="action-link">
+                <span>Request Case Evaluation</span>
+                <i data-lucide="arrow-right" size="18"></i>
+            </a>
+        </div>
+        <div class="hero-showcase">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80" alt="Gavel and scales of justice resting on legal documents in a law firm library">
+        </div>
+    </section>
 
-        <h2>Contact Us</h2>
-        <p>Address: 2476 SW 18th St, Miami, FL 33145, USA</p>
-        <p>Email: <a href="mailto:cartalla@fdcartallaservices.shop">cartalla@fdcartallaservices.shop</a></p>
-        <p>Phone: +1 (305) 930-3861</p>
-    </div>
+    <!-- Section 2: Practice Areas -->
+    <section id="practice">
+        <span class="badge-tag">Legal Capabilities</span>
+        <h2 class="main-headline">Core Practice Areas</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <i data-lucide="file-text" class="card-icon" size="24"></i>
+                    <h3>Legal Services</h3>
+                    <p>Providing rigorous litigation support, contractual analysis, and strategic legal counsel for individuals and enterprise entities.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div>
+                    <i data-lucide="briefcase" class="card-icon" size="24"></i>
+                    <h3>Technical Services</h3>
+                    <p>Interdisciplinary technical legal advisory, risk assessment, and specialized consulting across complex regulatory frameworks.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div>
+                    <i data-lucide="shield" class="card-icon" size="24"></i>
+                    <h3>Corporate Advocacy</h3>
+                    <p>Protecting client interests through proactive dispute resolution, structured negotiation, and compliance audits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Specialized Practice Systems -->
+    <section id="advocacy">
+        <span class="badge-tag">Professional Excellence</span>
+        <h2 class="main-headline">Strategic Legal Execution</h2>
+
+        <div class="media-row">
+            <div class="media-box">
+                <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=900&q=80" alt="Legal team analyzing corporate contracts and legal statutes in a conference room">
+            </div>
+            <div class="media-text">
+                <h4>Comprehensive Contractual Analysis</h4>
+                <p style="color: var(--text-dim); font-size: 1.15rem;">Examining complex agreements, regulatory guidelines, and technical documentation to ensure absolute client protection and legal alignment.</p>
+            </div>
+        </div>
+
+        <div class="media-row invert">
+            <div class="media-text">
+                <h4>Targeted Legal Consulting</h4>
+                <p style="color: var(--text-dim); font-size: 1.15rem;">Providing actionable insights and custom advisory solutions designed to resolve legal hurdles efficiently while mitigating operational risk.</p>
+            </div>
+            <div class="media-box">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80" alt="Attorneys shaking hands following a successful legal negotiation">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Administrative Matrix -->
+    <section id="registry">
+        <span class="badge-tag">Entity Index</span>
+        <h2 class="main-headline">Corporate Metadata</h2>
+        
+        <div class="metrics-board">
+            <div class="metric-node">
+                <h2>U S<span>.</span></h2>
+                <p>Oregon State Registration</p>
+            </div>
+            <div class="metric-node">
+                <h2>L Y<span>.</span></h2>
+                <p>Key Principal Officer</p>
+            </div>
+            <div class="metric-node">
+                <h2>97007<span>.</span></h2>
+                <p>Beaverton Postcode</p>
+            </div>
+            <div class="metric-node">
+                <h2>D&B<span>Active</span></h2>
+                <p>Verified Corporate Profile</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Intake Interface Panel -->
+    <section id="contact">
+        <span class="badge-tag">Legal Intake Portal</span>
+        <h2 class="main-headline">Schedule a Consultation</h2>
+        
+        <div class="intake-layout">
+            <div class="details-panel">
+                <p style="color: var(--text-dim); font-size: 1.2rem;">Connect with our legal counsel to evaluate your case, discuss professional services, or schedule an initial administrative review.</p>
+                
+                <div class="node-block">
+                    <i data-lucide="mail" size="24"></i>
+                    <div>
+                        <small style="color: var(--text-dim);">Digital Direct Desk</small>
+                        <strong>contact@davidgolderfa.com</strong>
+                    </div>
+                </div>
+
+                <div class="node-block">
+                    <i data-lucide="phone" size="24"></i>
+                    <div>
+                        <small style="color: var(--text-dim);">Direct Line</small>
+                        <strong>+1 231 392 2397</strong>
+                    </div>
+                </div>
+
+                <div class="node-block">
+                    <i data-lucide="map-pin" size="24"></i>
+                    <div>
+                        <small style="color: var(--text-dim);">Registered Corporate Office</small>
+                        <strong>10175 SW 149th Ter, Beaverton, OR, 97007-6169 United States</strong>
+                    </div>
+                </div>
+            </div>
+
+            <form class="form-block" onsubmit="event.preventDefault();">
+                <div class="field-wrap">
+                    <input type="text" placeholder="Full Name / Client Entity" required>
+                </div>
+                <div class="field-wrap">
+                    <input type="email" placeholder="Contact Email Address" required>
+                </div>
+                <div class="field-wrap">
+                    <textarea rows="6" placeholder="Briefly describe your legal inquiry, technical scope, or required consultation..." required></textarea>
+                </div>
+                <button type="submit" class="action-link" style="border:none; cursor:pointer; width:100%; justify-content:center;">
+                    <span>Submit Legal Intake Request</span>
+                </button>
+            </form>
+        </div>
+    </section>
 
     <footer>
-        &copy; 2025 FD CARTALLA SERVICES LLC. All rights reserved.
+        <div>&copy; DAVID C. GOLDER, FA, LLC. All rights reserved. Legal practice portal active.</div>
+        <div>Security Standard: Encrypted TLS Communication Link</div>
     </footer>
+
+    <script>
+        // Mount layout lucide vectors
+        lucide.createIcons();
+    </script>
 </body>
 </html>
